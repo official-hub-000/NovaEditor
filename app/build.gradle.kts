@@ -1,3 +1,5 @@
+import java.net.URI
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -8,7 +10,7 @@ plugins {
 val cloudBaseUrl = providers.gradleProperty("CLOUD_BASE_URL")
     .orElse(providers.environmentVariable("NOVA_CLOUD_BASE_URL"))
     .orElse("").get().trim()
-val parsedCloudBaseUrl = runCatching { java.net.URI(cloudBaseUrl) }.getOrNull()
+val parsedCloudBaseUrl = runCatching { URI(cloudBaseUrl) }.getOrNull()
 require(cloudBaseUrl.isBlank() || parsedCloudBaseUrl?.let {
     it.scheme.equals("https", ignoreCase = true) && it.host != null && it.userInfo == null && it.query == null && it.fragment == null
 } == true) {
