@@ -1,0 +1,4 @@
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <external-files-path name="nova_movies" path="Movies/Nova Editor/" />
+    <files-path name="nova_movies_fallback" path="Nova Editor/" />
+</paths>

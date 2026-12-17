@@ -1,0 +1,2 @@
+# Recovered resources are vendored as assets; keep their embedded shader formatting intact.
+* whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab

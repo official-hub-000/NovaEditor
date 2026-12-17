@@ -1299,3 +1299,18 @@ ui.scripts.ScriptsNoEditor$Instalado$Companion
       1 NovaApp.java
       1 MainActivity.java
 ~~~
+
+## Fresh Android source implementation
+
+The fresh application lives under `app/src/main/java/com/novaeditor` and is separate from the decompiled reference dump.
+
+- `model/` defines immutable projects, tracks, keyframes, timeline edit operations, undo history, packed-ARGB frames and the render registry.
+- `persistence/` stores projects, layers, visibility/lock/opacity/blend state, serialized effect parameters, presets and export history in Room. The version 1→2 migration adds effect-stack JSON and layer controls without replacing project rows, and creates the preset/export-history tables; repositories expose observable project and layer flows.
+- `cloud/` provides typed AI planning, board, preset, profile, quota and library clients. The local edit-plan generator remains available when no HTTPS endpoint is configured.
+- `ui/` implements Home, Editor, Effects, Library, AI Studio, Export and Settings with a shared Compose theme and `MainViewModel`. The editor renders a low-resolution live composition preview, supports clip splitting, text layers, visibility, locking, opacity and blend-mode editing, and imports video, image, audio and AEPX XML projects.
+- `effects/` owns the 19-engine catalog, a slider for every declared engine parameter, effect stacks, manifest parsing and render orchestration. Local effect presets are persisted in Room.
+- `model/<engine>/` contains one deterministic CPU engine for each documented effect id.
+- `export/` renders frame sequences, encodes AVC with `MediaCodec`, muxes MP4 with `MediaMuxer`, optionally remuxes source AAC and publishes to MediaStore.
+- The remaining architecture packages contain focused implementations for collection, layouts, AEPX import, Drive, collaboration, security, rotoscoping, templates, fonts, safe scripts, push-message parsing and background matting. Discord project sharing uses Android share intents; Drive uses an injected short-lived OAuth token; FCM registers only when optional Firebase build settings are supplied; Play Billing is exposed through a closeable repository; ONNX Runtime loads the bundled RIFE model on demand; and Jackson is available through a bounded JSON codec.
+
+`minSdk` is 24. The editor background and surface are `#05050b` and `#0b0d17`; the four signature accents are `#007AFF`, `#00C7BE`, `#34C759` and `#5856D6`. Accent cycling updates the Compose accent color; high-contrast mode raises secondary-text and divider contrast, reduced motion freezes decorative preview motion, and the optional performance HUD reports preview dimensions and render time.

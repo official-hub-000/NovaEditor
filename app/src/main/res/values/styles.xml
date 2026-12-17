@@ -1,0 +1,10 @@
+<resources>
+    <style name="NovaTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#007AFF</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">#05050b</item>
+        <item name="android:navigationBarColor">#05050b</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>

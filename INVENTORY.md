@@ -2,13 +2,20 @@
 
 Package: com.novaeditor (Application: NovaApp)
 
-## Screens (0)
+## Screens (7)
+~~~
+HomeScreen          project dashboard, templates, quick import, new-project dialog
+EditorScreen        live rendered preview, playback, timeline, layer controls, clip splitting and AEPX/media import
+EffectsScreen       search and configure all 19 effect engines; save, select and delete local presets with confirmation dialogs
+LibraryScreen       projects, media entry point, templates, effects
+StudioScreen        natural-language edit planning with offline fallback
+ExportScreen        resolution, frame rate, bitrate and render progress
+SettingsScreen      appearance, storage, AI/cloud and privacy status
 ~~~
 
+## ViewModels / State (20)
 ~~~
-
-## ViewModels / State (19)
-~~~
+class MainViewModel
 class BlocoDoShaderState
 class BreakState
 class CameraState
@@ -30,9 +37,14 @@ class TryState
 class WithState
 ~~~
 
-## Colors (0)
+## Colors (6)
 ~~~
-
+editor_background #05050b
+editor_surface    #0b0d17
+accent_blue       #007AFF
+accent_teal       #00C7BE
+accent_green      #34C759
+accent_indigo     #5856D6
 ~~~
 
 ## UI Strings (300)
