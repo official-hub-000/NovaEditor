@@ -10,6 +10,7 @@ import com.novaeditor.ui.presets.EffectPreset
 data class NovaUiState(
     val screen: NovaScreen = NovaScreen.HOME,
     val projects: List<EditorProject> = emptyList(),
+    val favoriteProjectIds: Set<String> = emptySet(),
     val selectedProjectId: String? = null,
     val layers: List<EditorLayer> = emptyList(),
     val selectedLayerId: String? = null,
@@ -21,6 +22,7 @@ data class NovaUiState(
     val effectPresets: List<EffectPreset> = emptyList(),
     val appearance: Appearance = Appearance(),
     val cloudConfigured: Boolean = false,
+    val editorPanel: String = "Media",
     val playheadFrame: Long = 0,
     val playing: Boolean = false,
     val previewBitmap: Bitmap? = null,

@@ -17,5 +17,6 @@ data class ProjectEntity(
     val fpsNumerator: Int,
     val fpsDenominator: Int,
     val durationFrames: Long,
-    val coverUri: String?
+    val coverUri: String?,
+    @ColumnInfo(defaultValue = "4278190080") val backgroundArgb: Long = 0xFF000000L
 )

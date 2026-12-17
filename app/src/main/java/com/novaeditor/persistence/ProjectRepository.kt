@@ -17,7 +17,14 @@ import java.util.UUID
 interface ProjectRepository {
     fun observeProjects(): Flow<List<EditorProject>>
     fun observeLayers(projectId: String): Flow<List<EditorLayer>>
-    suspend fun createProject(name: String, width: Int = 1080, height: Int = 1920, frameRate: FrameRate = FrameRate.F30): EditorProject
+    suspend fun createProject(
+        name: String,
+        width: Int = 1080,
+        height: Int = 1920,
+        frameRate: FrameRate = FrameRate.F30,
+        backgroundArgb: Long = 0xFF000000L,
+        startWithVideoLayer: Boolean = true
+    ): EditorProject
     suspend fun saveProject(project: EditorProject, layers: List<EditorLayer>): EditorProject
     suspend fun addMedia(projectId: String, displayName: String, uri: String, kind: MediaKind): EditorLayer
     suspend fun addLayer(projectId: String, layer: EditorLayer): EditorLayer

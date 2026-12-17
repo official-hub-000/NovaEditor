@@ -4,9 +4,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
-import android.graphics.LinearGradient
 import android.graphics.Paint
-import android.graphics.Shader
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import com.novaeditor.model.BlendMode
@@ -31,7 +29,7 @@ internal class ProjectFrameRenderer(
 ) : Closeable {
     private val pipeline = EffectRenderPipeline()
     private val readers = project.layers.associate { layer -> layer.id to createReader(layer) }
-    private val background = 0xFF05050B.toInt()
+    private val background = project.backgroundArgb.toInt()
 
     fun render(outputFrame: Long): PixelFrame {
         val projectTimeUs = outputFrame * 1_000_000L / outputFps
@@ -87,33 +85,8 @@ internal class ProjectFrameRenderer(
         }.getOrNull()
     }
 
-    private fun poster(frame: Long): PixelFrame {
-        val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
-        val canvas = Canvas(bitmap)
-        val phase = if (reduceMotion) 0.0 else (frame.toDouble() / outputFps) * 0.24
-        val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-        paint.shader = LinearGradient(0f, 0f, width.toFloat(), height.toFloat(), intArrayOf(0xFF142842.toInt(), 0xFF282458.toInt(), 0xFF0B4A4D.toInt()), null, Shader.TileMode.CLAMP)
-        canvas.drawRect(0f, 0f, width.toFloat(), height.toFloat(), paint)
-        paint.shader = null
-        paint.color = 0x553AC9FF
-        canvas.drawCircle(width * (0.72f + kotlin.math.sin(phase).toFloat() * 0.03f), height * 0.27f, minOf(width, height) * 0.23f, paint)
-        paint.color = 0x557F72FF
-        canvas.drawCircle(width * 0.3f, height * 0.72f, minOf(width, height) * 0.19f, paint)
-        paint.shader = LinearGradient(0f, height * 0.45f, 0f, height.toFloat(), 0x00000000, 0xBB05050B.toInt(), Shader.TileMode.CLAMP)
-        canvas.drawRect(0f, height * 0.45f, width.toFloat(), height.toFloat(), paint)
-        paint.shader = null
-        paint.color = 0xFFFFFFFF.toInt()
-        paint.textSize = height * 0.045f
-        paint.typeface = android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD)
-        canvas.drawText(project.name.take(32), width * 0.08f, height * 0.82f, paint)
-        paint.color = 0xFFB9D9E8.toInt()
-        paint.textSize = height * 0.016f
-        canvas.drawText("NOVA EDITOR  ·  ${project.width} × ${project.height}", width * 0.08f, height * 0.86f, paint)
-        val pixels = IntArray(width * height)
-        bitmap.getPixels(pixels, 0, width, 0, 0, width, height)
-        bitmap.recycle()
-        return PixelFrame(width, height, pixels)
-    }
+    @Suppress("UNUSED_PARAMETER")
+    private fun poster(frame: Long): PixelFrame = PixelFrame.solid(width, height, background)
 
     private fun textLayer(text: String): PixelFrame {
         val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)

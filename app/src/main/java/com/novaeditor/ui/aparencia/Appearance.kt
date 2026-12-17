@@ -9,7 +9,7 @@ import com.novaeditor.layout.PanelOrientation
 import com.novaeditor.layout.PanelPlacement
 
 data class Appearance(
-    val accentArgb: Long = 0xFF007AFF,
+    val accentArgb: Long = 0xFF713BFF,
     val reduceMotion: Boolean = false,
     val highContrast: Boolean = false,
     val showPerformanceHud: Boolean = false

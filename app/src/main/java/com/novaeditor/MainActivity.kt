@@ -71,8 +71,19 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+        val presetPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            if (uri != null) {
+                runCatching { contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
+                val displayName = MediaCollector(context).displayName(uri).orEmpty().ifBlank { "preset.json" }
+                viewModel.importPreset(uri, displayName)
+            }
+        }
         NovaTheme(uiState.appearance) {
-            NovaRoot(viewModel, onPickMedia = { picker.launch(arrayOf("*/*")) })
+            NovaRoot(
+                viewModel,
+                onPickMedia = { picker.launch(arrayOf("*/*")) },
+                onImportPreset = { presetPicker.launch(arrayOf("*/*")) }
+            )
         }
     }
 }

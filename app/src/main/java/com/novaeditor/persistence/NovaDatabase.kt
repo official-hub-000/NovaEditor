@@ -9,7 +9,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
     entities = [ProjectEntity::class, LayerEntity::class, EffectPresetEntity::class, ExportHistoryEntity::class],
-    version = 2,
+    version = 3,
     exportSchema = true
 )
 abstract class NovaDatabase : RoomDatabase() {
@@ -23,7 +23,7 @@ abstract class NovaDatabase : RoomDatabase() {
 
         fun get(context: Context): NovaDatabase = instance ?: synchronized(this) {
             instance ?: Room.databaseBuilder(context.applicationContext, NovaDatabase::class.java, "nova-editor.db")
-                .addMigrations(MIGRATION_1_2)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                 .build()
                 .also { instance = it }
         }
@@ -38,6 +38,12 @@ abstract class NovaDatabase : RoomDatabase() {
                 database.execSQL("CREATE TABLE IF NOT EXISTS `export_history` (`id` TEXT NOT NULL, `projectId` TEXT NOT NULL, `destinationUri` TEXT NOT NULL, `container` TEXT NOT NULL, `width` INTEGER NOT NULL, `height` INTEGER NOT NULL, `frameRate` INTEGER NOT NULL, `createdAtMillis` INTEGER NOT NULL, `fileSizeBytes` INTEGER NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`projectId`) REFERENCES `projects`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE)")
                 database.execSQL("CREATE INDEX IF NOT EXISTS `index_export_history_projectId` ON `export_history` (`projectId`)")
                 database.execSQL("CREATE INDEX IF NOT EXISTS `index_export_history_createdAtMillis` ON `export_history` (`createdAtMillis`)")
+            }
+        }
+
+        private val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL("ALTER TABLE `projects` ADD COLUMN `backgroundArgb` INTEGER NOT NULL DEFAULT 4278190080")
             }
         }
     }

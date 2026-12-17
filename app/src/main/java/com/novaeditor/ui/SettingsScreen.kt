@@ -83,11 +83,11 @@ fun SettingsScreen(state: NovaUiState, viewModel: MainViewModel) {
 }
 
 private fun accentName(argb: Long): String = when (argb) {
-    0xFF007AFF -> "Blue"
+    0xFF713BFF -> "Purple"
     0xFF00C7BE -> "Teal"
-    0xFF34C759 -> "Green"
-    0xFF5856D6 -> "Indigo"
-    else -> "Blue"
+    0xFF00A7FF -> "Blue"
+    0xFFFF4D8D -> "Pink"
+    else -> "Purple"
 }
 
 @Composable

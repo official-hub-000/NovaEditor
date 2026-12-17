@@ -22,16 +22,26 @@ class RoomProjectRepository(private val database: NovaDatabase) : ProjectReposit
 
     override fun observeLayers(projectId: String): Flow<List<EditorLayer>> = layerDao.observeForProject(projectId).map { records -> records.map(LayerEntity::toModel) }
 
-    override suspend fun createProject(name: String, width: Int, height: Int, frameRate: FrameRate): EditorProject {
+    override suspend fun createProject(
+        name: String,
+        width: Int,
+        height: Int,
+        frameRate: FrameRate,
+        backgroundArgb: Long,
+        startWithVideoLayer: Boolean
+    ): EditorProject {
         val cleanName = name.trim().ifEmpty { "Untitled project" }
         val project = EditorProject(
             name = cleanName,
             width = width,
             height = height,
             frameRate = frameRate,
-            durationFrames = frameRate.microsToFrame(15_000_000L).coerceAtLeast(1L)
+            durationFrames = frameRate.microsToFrame(15_000_000L).coerceAtLeast(1L),
+            backgroundArgb = backgroundArgb
         )
-        val layers = listOf(EditorLayer(name = "Video 1", kind = MediaKind.VIDEO, durationFrames = project.durationFrames))
+        val layers = if (startWithVideoLayer) {
+            listOf(EditorLayer(name = "Video 1", kind = MediaKind.VIDEO, durationFrames = project.durationFrames))
+        } else emptyList()
         return saveProject(project, layers)
     }
 
@@ -153,7 +163,8 @@ private fun EditorProject.toEntity() = ProjectEntity(
     fpsNumerator = frameRate.numerator,
     fpsDenominator = frameRate.denominator,
     durationFrames = durationFrames,
-    coverUri = coverUri
+    coverUri = coverUri,
+    backgroundArgb = backgroundArgb
 )
 
 private fun ProjectEntity.toModel() = EditorProject(
@@ -165,7 +176,8 @@ private fun ProjectEntity.toModel() = EditorProject(
     height = height,
     frameRate = FrameRate(fpsNumerator, fpsDenominator),
     durationFrames = durationFrames,
-    coverUri = coverUri
+    coverUri = coverUri,
+    backgroundArgb = backgroundArgb
 )
 
 private fun EditorLayer.toEntity(projectId: String) = LayerEntity(

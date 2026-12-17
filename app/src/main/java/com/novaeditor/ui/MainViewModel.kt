@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import android.content.Intent
 import android.net.Uri
+import java.io.ByteArrayOutputStream
 import com.novaeditor.NovaApp
 import com.novaeditor.aeimport.AeComposition
 import com.novaeditor.aeimport.AeImportResult
@@ -39,6 +40,7 @@ import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlin.math.roundToLong
 import kotlin.math.sqrt
+import org.json.JSONObject
 
 class MainViewModel(private val app: NovaApp) : ViewModel() {
     private val _state = MutableStateFlow(NovaUiState())
@@ -54,7 +56,8 @@ class MainViewModel(private val app: NovaApp) : ViewModel() {
     @Volatile private var previewRequestId = 0L
 
     init {
-        _state.update { it.copy(appearance = app.appearanceRepository.load(), cloudConfigured = app.cloudClient.isConfigured) }
+        val favoriteIds = projectPreferences.getStringSet("favorite_ids", emptySet()).orEmpty().toSet()
+        _state.update { it.copy(appearance = app.appearanceRepository.load(), cloudConfigured = app.cloudClient.isConfigured, favoriteProjectIds = favoriteIds) }
         viewModelScope.launch {
             app.projects.observeProjects().collectLatest { projects ->
                 val previous = _state.value.selectedProjectId
@@ -71,6 +74,7 @@ class MainViewModel(private val app: NovaApp) : ViewModel() {
     }
 
     fun navigate(screen: NovaScreen) {
+        if (screen != NovaScreen.EDITOR && _state.value.playing) setPlaying(false)
         if (screen == NovaScreen.EDITOR && _state.value.selectedProject == null) {
             createProject()
         } else {
@@ -86,15 +90,41 @@ class MainViewModel(private val app: NovaApp) : ViewModel() {
 
     fun selectProject(projectId: String, openEditor: Boolean = true) {
         val project = _state.value.projects.firstOrNull { it.id == projectId } ?: return
+        if (_state.value.selectedProjectId != projectId && _state.value.playing) setPlaying(false)
         _state.update { it.copy(selectedProjectId = project.id, screen = if (openEditor) NovaScreen.EDITOR else it.screen, playheadFrame = 0L) }
         watchLayers(project.id)
     }
 
-    fun createProject(name: String = "Untitled project", width: Int = 1080, height: Int = 1920) {
+    fun createProject(
+        name: String = "Untitled project",
+        width: Int = 1080,
+        height: Int = 1920,
+        fps: Int = 30,
+        backgroundArgb: Long = 0xFF000000L,
+        asElement: Boolean = false,
+        favorite: Boolean = false
+    ) {
+        val frameRate = FrameRate(fps.coerceIn(1, 120))
         viewModelScope.launch {
-            cancellableResult { app.projects.createProject(name, width, height, FrameRate.F30) }
+            cancellableResult {
+                val project = app.projects.createProject(name, width, height, frameRate, backgroundArgb, startWithVideoLayer = !asElement)
+                if (asElement) {
+                    app.projects.addLayer(
+                        project.id,
+                        EditorLayer(name = "Element 1", kind = MediaKind.SHAPE, durationFrames = project.durationFrames)
+                    )
+                }
+                project
+            }
                 .onSuccess { project ->
-                    _state.update { it.copy(selectedProjectId = project.id, screen = NovaScreen.EDITOR, message = "Project created") }
+                    if (favorite) setProjectFavorite(project.id, true)
+                    _state.update {
+                        it.copy(
+                            selectedProjectId = project.id,
+                            screen = NovaScreen.EDITOR,
+                            message = if (asElement) "Element created" else "Project created"
+                        )
+                    }
                     watchLayers(project.id)
                 }
                 .onFailure { showMessage(it.message ?: "Project could not be created") }
@@ -114,10 +144,33 @@ class MainViewModel(private val app: NovaApp) : ViewModel() {
         }
     }
 
+    fun renameCurrentProject(name: String) {
+        val project = _state.value.selectedProject ?: return showMessage("Open a project first")
+        val cleanName = name.trim()
+        if (cleanName.isBlank()) return showMessage("Enter a project name")
+        viewModelScope.launch {
+            cancellableResult { app.projects.renameProject(project.id, cleanName) }
+                .onSuccess { showMessage("Project renamed") }
+                .onFailure { showMessage(it.message ?: "Project could not be renamed") }
+        }
+    }
+
+    fun setProjectFavorite(projectId: String, favorite: Boolean) {
+        if (projectId.isBlank()) return
+        val current = _state.value.favoriteProjectIds
+        val updated = if (favorite) current + projectId else current - projectId
+        projectPreferences.edit().putStringSet("favorite_ids", updated.toMutableSet()).apply()
+        _state.update { it.copy(favoriteProjectIds = updated) }
+    }
+
+    fun toggleProjectFavorite(projectId: String) {
+        setProjectFavorite(projectId, projectId !in _state.value.favoriteProjectIds)
+    }
+
     fun deleteProject(projectId: String) {
         viewModelScope.launch {
             cancellableResult { app.projects.deleteProject(projectId) }
-                .onSuccess { showMessage("Project deleted") }
+                .onSuccess { setProjectFavorite(projectId, false); showMessage("Project deleted") }
                 .onFailure { showMessage(it.message ?: "Project could not be deleted") }
         }
     }
@@ -247,17 +300,45 @@ class MainViewModel(private val app: NovaApp) : ViewModel() {
     }
 
     fun addTextLayer(text: String = "Your title") {
-        val project = _state.value.selectedProject ?: return showMessage("Open a project first")
+        val current = _state.value
+        val project = current.selectedProject ?: return showMessage("Open a project first")
+        val startFrame = current.playheadFrame.coerceIn(0L, project.durationFrames - 1L)
         viewModelScope.launch {
             cancellableResult {
                 app.projects.addLayer(
                     project.id,
-                    EditorLayer(name = text.trim().ifBlank { "Your title" }, kind = MediaKind.TEXT, durationFrames = project.durationFrames)
+                    EditorLayer(
+                        name = text.trim().ifBlank { "Your title" }.take(80),
+                        kind = MediaKind.TEXT,
+                        startFrame = startFrame,
+                        durationFrames = (project.durationFrames - startFrame).coerceAtLeast(1L)
+                    )
                 )
             }.onSuccess { layer ->
                 _state.update { it.copy(selectedLayerId = layer.id, message = "Text layer added") }
             }.onFailure { showMessage(it.message ?: "Text layer could not be added") }
         }
+    }
+
+    fun addShapeLayer(name: String = "Circle") {
+        val project = _state.value.selectedProject ?: return showMessage("Open a project first")
+        val startFrame = _state.value.playheadFrame.coerceIn(0L, project.durationFrames - 1L)
+        val layer = EditorLayer(
+            name = name.trim().ifBlank { "Shape" }.take(80),
+            kind = MediaKind.SHAPE,
+            startFrame = startFrame,
+            durationFrames = (project.durationFrames - startFrame).coerceAtLeast(1L)
+        )
+        viewModelScope.launch {
+            cancellableResult { app.projects.addLayer(project.id, layer) }
+                .onSuccess { saved -> _state.update { it.copy(selectedLayerId = saved.id, message = "${saved.name} added to timeline") } }
+                .onFailure { showMessage(it.message ?: "Shape could not be added") }
+        }
+    }
+
+    fun setEditorPanel(panel: String) {
+        val allowed = setOf("Media", "Audio", "Shapes", "Elements")
+        if (panel in allowed) _state.update { it.copy(editorPanel = panel) }
     }
 
     fun applyEffect(engineId: String) = applyEffectInternal(engineId, parametersOverride = null)
@@ -336,8 +417,66 @@ class MainViewModel(private val app: NovaApp) : ViewModel() {
         }
     }
 
+    fun importPreset(uri: Uri, displayName: String) {
+        val extension = displayName.substringAfterLast('.', "").lowercase()
+        if (extension != "json") {
+            return showMessage("Preset import currently supports Nova effect preset JSON files")
+        }
+        viewModelScope.launch {
+            cancellableResult {
+                val preset = withContext(Dispatchers.IO) {
+                    val jsonText = app.contentResolver.openInputStream(uri)?.use { input ->
+                        val output = ByteArrayOutputStream()
+                        val buffer = ByteArray(8_192)
+                        var totalBytes = 0
+                        while (true) {
+                            val count = input.read(buffer)
+                            if (count < 0) break
+                            totalBytes += count
+                            require(totalBytes <= 1_048_576) { "Preset file is larger than 1 MB" }
+                            output.write(buffer, 0, count)
+                        }
+                        output.toString(Charsets.UTF_8.name())
+                    } ?: throw IllegalArgumentException("The selected preset could not be opened")
+                    val root = JSONObject(jsonText)
+                    val engineId = sequenceOf("engineId", "effectId", "engine", "effect")
+                        .map { root.optString(it).trim() }
+                        .firstOrNull { it.isNotEmpty() }
+                        ?: throw IllegalArgumentException("Preset JSON must include an effect engineId")
+                    val definition = EffectCatalog.find(engineId)
+                        ?: throw IllegalArgumentException("Preset uses an unknown effect: $engineId")
+                    val sourceParameters = root.optJSONObject("parameters")
+                        ?: root.optJSONObject("values")
+                        ?: root
+                    val importedValues = buildMap {
+                        val keys = sourceParameters.keys()
+                        while (keys.hasNext()) {
+                            val key = keys.next()
+                            val value = sourceParameters.optDouble(key, Double.NaN)
+                            if (key in definition.defaults && value.isFinite()) put(key, value)
+                        }
+                    }
+                    val importedName = root.optString("name").trim()
+                        .ifBlank { displayName.substringBeforeLast('.', displayName).trim() }
+                        .take(80)
+                        .ifBlank { "Imported ${definition.title}" }
+                    EffectPreset(
+                        name = importedName,
+                        engineId = definition.id,
+                        category = definition.category.name,
+                        parameters = definition.defaults + importedValues
+                    )
+                }
+                app.presetRepository.save(preset)
+                preset
+            }
+                .onSuccess { showMessage("${it.name} imported to your presets") }
+                .onFailure { showMessage(it.message ?: "Preset could not be imported") }
+        }
+    }
+
     fun cycleAccentColor() {
-        val accents = listOf(0xFF007AFFL, 0xFF00C7BE, 0xFF34C759, 0xFF5856D6)
+        val accents = listOf(0xFF713BFFL, 0xFF00C7BE, 0xFF00A7FF, 0xFFFF4D8D)
         val current = _state.value.appearance
         val index = accents.indexOf(current.accentArgb).takeIf { it >= 0 } ?: 0
         updateAppearance { it.copy(accentArgb = accents[(index + 1) % accents.size]) }
@@ -399,6 +538,24 @@ class MainViewModel(private val app: NovaApp) : ViewModel() {
                 .onFailure { error -> showMessage(error.message ?: "Layer could not be deleted"); watchLayers(projectId) }
         }
         requestPreview()
+    }
+
+    fun duplicateSelectedLayer() {
+        val current = _state.value
+        val project = current.selectedProject ?: return showMessage("Open a project first")
+        val layer = current.selectedLayer ?: return showMessage("Select a clip to duplicate")
+        val startFrame = if (layer.endFrame < project.durationFrames) layer.endFrame else layer.startFrame
+        val duplicate = layer.copy(
+            id = java.util.UUID.randomUUID().toString(),
+            name = "${layer.name} copy".take(80),
+            startFrame = startFrame,
+            durationFrames = layer.durationFrames.coerceAtMost(project.durationFrames - startFrame).coerceAtLeast(1L)
+        )
+        viewModelScope.launch {
+            cancellableResult { app.projects.addLayer(project.id, duplicate) }
+                .onSuccess { saved -> _state.update { it.copy(selectedLayerId = saved.id, message = "Clip duplicated") } }
+                .onFailure { showMessage(it.message ?: "Clip could not be duplicated") }
+        }
     }
 
     fun setPlaying(playing: Boolean) {

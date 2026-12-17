@@ -12,6 +12,7 @@ data class EditorProject(
     val frameRate: FrameRate = FrameRate.F30,
     val durationFrames: Long = 30L * 15L,
     val coverUri: String? = null,
+    val backgroundArgb: Long = 0xFF000000L,
     val layers: List<EditorLayer> = emptyList()
 ) {
     init {
