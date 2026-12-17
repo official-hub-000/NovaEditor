@@ -43,10 +43,13 @@ jobs:
         run: |
           LOG_FILE="$RUNNER_TEMP/nova-gradle.log"
           if [[ -f "$LOG_FILE" ]]; then
-            ERROR_SUMMARY="$(awk '/^\* What went wrong:/ { capture=1 } capture { print; lines++; if (lines >= 40) exit }' "$LOG_FILE" | tr '\n' ' ' | cut -c1-4000)"
-            KOTLIN_ERRORS="$(grep -E '^(e:|w:)' "$LOG_FILE" | tail -n 30 | tr '\n' ' ' | cut -c1-2500)"
+            GRADLE_FAILURE="$(awk '/^\* What went wrong:/ { capture=1 } capture { print; lines++; if (lines >= 40) exit }' "$LOG_FILE" | tr '\n' ' ' | cut -c1-4000)"
+            KOTLIN_ERRORS="$(grep -E '^e:' "$LOG_FILE" | tail -n 30 | tr '\n' ' ' | cut -c1-3000 || true)"
+            TEST_FAILURES="$(python3 -c 'import glob, xml.etree.ElementTree as E; reports=glob.glob("app/build/test-results/test*/TEST-*.xml"); failures=["{}#{}: {}".format(c.get("classname","test"),c.get("name","unknown")," ".join((f.get("message","")+" "+(f.text or "")).split())[:700]) for p in reports for c in E.parse(p).getroot().iter("testcase") for f in list(c.iter("failure"))+list(c.iter("error"))]; print("Unit test failures: "+" | ".join(failures[:8])) if failures else None' 2>/dev/null || true)"
+            ERROR_SUMMARY="$GRADLE_FAILURE"
             if [[ -n "$KOTLIN_ERRORS" ]]; then ERROR_SUMMARY="$KOTLIN_ERRORS"; fi
-            if [[ -z "$ERROR_SUMMARY" ]]; then ERROR_SUMMARY="$(grep -E '^(FAILURE:|Execution failed for task|> Task .* FAILED|Caused by:)' "$LOG_FILE" | tail -n 12 | tr '\n' ' ' | cut -c1-4000)"; fi
+            if [[ -n "$TEST_FAILURES" ]]; then ERROR_SUMMARY="$TEST_FAILURES"; fi
+            if [[ -z "$ERROR_SUMMARY" ]]; then ERROR_SUMMARY="$(grep -E '^(FAILURE:|Execution failed for task|> Task .* FAILED|Caused by:)' "$LOG_FILE" | tail -n 12 | tr '\n' ' ' | cut -c1-4000 || true)"; fi
             if [[ -z "$ERROR_SUMMARY" ]]; then ERROR_SUMMARY="$(tail -n 8 "$LOG_FILE" | tr '\n' ' ' | cut -c1-4000)"; fi
             printf '::error title=Gradle build failed::%s\n' "$ERROR_SUMMARY"
             {
