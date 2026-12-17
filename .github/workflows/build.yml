@@ -43,9 +43,9 @@ jobs:
         run: |
           LOG_FILE="$RUNNER_TEMP/nova-gradle.log"
           if [[ -f "$LOG_FILE" ]]; then
-            ERROR_SUMMARY="$(awk '/^\* What went wrong:/ { capture=1 } capture { print; lines++; if (lines >= 16) exit }' "$LOG_FILE" | tr '\n' ' ' | cut -c1-1500)"
-            if [[ -z "$ERROR_SUMMARY" ]]; then ERROR_SUMMARY="$(grep -E '^(e:|w:|FAILURE:|Execution failed for task|> Task .* FAILED|Caused by:)' "$LOG_FILE" | tail -n 12 | tr '\n' ' ' | cut -c1-1500)"; fi
-            if [[ -z "$ERROR_SUMMARY" ]]; then ERROR_SUMMARY="$(tail -n 8 "$LOG_FILE" | tr '\n' ' ' | cut -c1-1500)"; fi
+            ERROR_SUMMARY="$(awk '/^\* What went wrong:/ { capture=1 } capture { print; lines++; if (lines >= 40) exit }' "$LOG_FILE" | tr '\n' ' ' | cut -c1-4000)"
+            if [[ -z "$ERROR_SUMMARY" ]]; then ERROR_SUMMARY="$(grep -E '^(e:|w:|FAILURE:|Execution failed for task|> Task .* FAILED|Caused by:)' "$LOG_FILE" | tail -n 12 | tr '\n' ' ' | cut -c1-4000)"; fi
+            if [[ -z "$ERROR_SUMMARY" ]]; then ERROR_SUMMARY="$(tail -n 8 "$LOG_FILE" | tr '\n' ' ' | cut -c1-4000)"; fi
             printf '::error title=Gradle build failed::%s\n' "$ERROR_SUMMARY"
             {
               echo '## Gradle build failure'
