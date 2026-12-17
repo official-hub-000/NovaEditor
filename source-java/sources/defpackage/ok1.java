@@ -1,0 +1,163 @@
+package defpackage;
+
+import java.util.LinkedHashMap;
+
+/* JADX INFO: compiled from: r8-map-id-8920aba5791226112c3351ab3d1db014cbe0a32bebf0279187577012d460d608 */
+/* JADX INFO: loaded from: classes2.dex */
+public final class ok1 {
+    public static final nlb b;
+    public static final a05 c;
+    public static final LinkedHashMap d;
+    public static final ok1 e;
+    public static final ok1 f;
+    public static final ok1 g;
+    public static final ok1 h;
+    public static final ok1 i;
+    public static final ok1 j;
+    public static final ok1 k;
+    public static final ok1 l;
+    public static final ok1 m;
+    public static final ok1 n;
+    public static final ok1 o;
+    public static final ok1 p;
+    public static final ok1 q;
+    public static final ok1 r;
+    public static final ok1 s;
+    public static final ok1 t;
+    public final String a;
+
+    static {
+        int i2 = 29;
+        nlb nlbVar = new nlb(i2);
+        b = nlbVar;
+        c = new a05(i2);
+        d = new LinkedHashMap();
+        nlb.i(nlbVar, "SSL_RSA_WITH_NULL_MD5");
+        nlb.i(nlbVar, "SSL_RSA_WITH_NULL_SHA");
+        nlb.i(nlbVar, "SSL_RSA_EXPORT_WITH_RC4_40_MD5");
+        nlb.i(nlbVar, "SSL_RSA_WITH_RC4_128_MD5");
+        nlb.i(nlbVar, "SSL_RSA_WITH_RC4_128_SHA");
+        nlb.i(nlbVar, "SSL_RSA_EXPORT_WITH_DES40_CBC_SHA");
+        nlb.i(nlbVar, "SSL_RSA_WITH_DES_CBC_SHA");
+        e = nlb.i(nlbVar, "SSL_RSA_WITH_3DES_EDE_CBC_SHA");
+        nlb.i(nlbVar, "SSL_DHE_DSS_EXPORT_WITH_DES40_CBC_SHA");
+        nlb.i(nlbVar, "SSL_DHE_DSS_WITH_DES_CBC_SHA");
+        nlb.i(nlbVar, "SSL_DHE_DSS_WITH_3DES_EDE_CBC_SHA");
+        nlb.i(nlbVar, "SSL_DHE_RSA_EXPORT_WITH_DES40_CBC_SHA");
+        nlb.i(nlbVar, "SSL_DHE_RSA_WITH_DES_CBC_SHA");
+        nlb.i(nlbVar, "SSL_DHE_RSA_WITH_3DES_EDE_CBC_SHA");
+        nlb.i(nlbVar, "SSL_DH_anon_EXPORT_WITH_RC4_40_MD5");
+        nlb.i(nlbVar, "SSL_DH_anon_WITH_RC4_128_MD5");
+        nlb.i(nlbVar, "SSL_DH_anon_EXPORT_WITH_DES40_CBC_SHA");
+        nlb.i(nlbVar, "SSL_DH_anon_WITH_DES_CBC_SHA");
+        nlb.i(nlbVar, "SSL_DH_anon_WITH_3DES_EDE_CBC_SHA");
+        nlb.i(nlbVar, "TLS_KRB5_WITH_DES_CBC_SHA");
+        nlb.i(nlbVar, "TLS_KRB5_WITH_3DES_EDE_CBC_SHA");
+        nlb.i(nlbVar, "TLS_KRB5_WITH_RC4_128_SHA");
+        nlb.i(nlbVar, "TLS_KRB5_WITH_DES_CBC_MD5");
+        nlb.i(nlbVar, "TLS_KRB5_WITH_3DES_EDE_CBC_MD5");
+        nlb.i(nlbVar, "TLS_KRB5_WITH_RC4_128_MD5");
+        nlb.i(nlbVar, "TLS_KRB5_EXPORT_WITH_DES_CBC_40_SHA");
+        nlb.i(nlbVar, "TLS_KRB5_EXPORT_WITH_RC4_40_SHA");
+        nlb.i(nlbVar, "TLS_KRB5_EXPORT_WITH_DES_CBC_40_MD5");
+        nlb.i(nlbVar, "TLS_KRB5_EXPORT_WITH_RC4_40_MD5");
+        f = nlb.i(nlbVar, "TLS_RSA_WITH_AES_128_CBC_SHA");
+        nlb.i(nlbVar, "TLS_DHE_DSS_WITH_AES_128_CBC_SHA");
+        nlb.i(nlbVar, "TLS_DHE_RSA_WITH_AES_128_CBC_SHA");
+        nlb.i(nlbVar, "TLS_DH_anon_WITH_AES_128_CBC_SHA");
+        g = nlb.i(nlbVar, "TLS_RSA_WITH_AES_256_CBC_SHA");
+        nlb.i(nlbVar, "TLS_DHE_DSS_WITH_AES_256_CBC_SHA");
+        nlb.i(nlbVar, "TLS_DHE_RSA_WITH_AES_256_CBC_SHA");
+        nlb.i(nlbVar, "TLS_DH_anon_WITH_AES_256_CBC_SHA");
+        nlb.i(nlbVar, "TLS_RSA_WITH_NULL_SHA256");
+        nlb.i(nlbVar, "TLS_RSA_WITH_AES_128_CBC_SHA256");
+        nlb.i(nlbVar, "TLS_RSA_WITH_AES_256_CBC_SHA256");
+        nlb.i(nlbVar, "TLS_DHE_DSS_WITH_AES_128_CBC_SHA256");
+        nlb.i(nlbVar, "TLS_RSA_WITH_CAMELLIA_128_CBC_SHA");
+        nlb.i(nlbVar, "TLS_DHE_DSS_WITH_CAMELLIA_128_CBC_SHA");
+        nlb.i(nlbVar, "TLS_DHE_RSA_WITH_CAMELLIA_128_CBC_SHA");
+        nlb.i(nlbVar, "TLS_DHE_RSA_WITH_AES_128_CBC_SHA256");
+        nlb.i(nlbVar, "TLS_DHE_DSS_WITH_AES_256_CBC_SHA256");
+        nlb.i(nlbVar, "TLS_DHE_RSA_WITH_AES_256_CBC_SHA256");
+        nlb.i(nlbVar, "TLS_DH_anon_WITH_AES_128_CBC_SHA256");
+        nlb.i(nlbVar, "TLS_DH_anon_WITH_AES_256_CBC_SHA256");
+        nlb.i(nlbVar, "TLS_RSA_WITH_CAMELLIA_256_CBC_SHA");
+        nlb.i(nlbVar, "TLS_DHE_DSS_WITH_CAMELLIA_256_CBC_SHA");
+        nlb.i(nlbVar, "TLS_DHE_RSA_WITH_CAMELLIA_256_CBC_SHA");
+        nlb.i(nlbVar, "TLS_PSK_WITH_RC4_128_SHA");
+        nlb.i(nlbVar, "TLS_PSK_WITH_3DES_EDE_CBC_SHA");
+        nlb.i(nlbVar, "TLS_PSK_WITH_AES_128_CBC_SHA");
+        nlb.i(nlbVar, "TLS_PSK_WITH_AES_256_CBC_SHA");
+        nlb.i(nlbVar, "TLS_RSA_WITH_SEED_CBC_SHA");
+        h = nlb.i(nlbVar, "TLS_RSA_WITH_AES_128_GCM_SHA256");
+        i = nlb.i(nlbVar, "TLS_RSA_WITH_AES_256_GCM_SHA384");
+        nlb.i(nlbVar, "TLS_DHE_RSA_WITH_AES_128_GCM_SHA256");
+        nlb.i(nlbVar, "TLS_DHE_RSA_WITH_AES_256_GCM_SHA384");
+        nlb.i(nlbVar, "TLS_DHE_DSS_WITH_AES_128_GCM_SHA256");
+        nlb.i(nlbVar, "TLS_DHE_DSS_WITH_AES_256_GCM_SHA384");
+        nlb.i(nlbVar, "TLS_DH_anon_WITH_AES_128_GCM_SHA256");
+        nlb.i(nlbVar, "TLS_DH_anon_WITH_AES_256_GCM_SHA384");
+        nlb.i(nlbVar, "TLS_EMPTY_RENEGOTIATION_INFO_SCSV");
+        nlb.i(nlbVar, "TLS_FALLBACK_SCSV");
+        nlb.i(nlbVar, "TLS_ECDH_ECDSA_WITH_NULL_SHA");
+        nlb.i(nlbVar, "TLS_ECDH_ECDSA_WITH_RC4_128_SHA");
+        nlb.i(nlbVar, "TLS_ECDH_ECDSA_WITH_3DES_EDE_CBC_SHA");
+        nlb.i(nlbVar, "TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA");
+        nlb.i(nlbVar, "TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA");
+        nlb.i(nlbVar, "TLS_ECDHE_ECDSA_WITH_NULL_SHA");
+        nlb.i(nlbVar, "TLS_ECDHE_ECDSA_WITH_RC4_128_SHA");
+        nlb.i(nlbVar, "TLS_ECDHE_ECDSA_WITH_3DES_EDE_CBC_SHA");
+        nlb.i(nlbVar, "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA");
+        nlb.i(nlbVar, "TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA");
+        nlb.i(nlbVar, "TLS_ECDH_RSA_WITH_NULL_SHA");
+        nlb.i(nlbVar, "TLS_ECDH_RSA_WITH_RC4_128_SHA");
+        nlb.i(nlbVar, "TLS_ECDH_RSA_WITH_3DES_EDE_CBC_SHA");
+        nlb.i(nlbVar, "TLS_ECDH_RSA_WITH_AES_128_CBC_SHA");
+        nlb.i(nlbVar, "TLS_ECDH_RSA_WITH_AES_256_CBC_SHA");
+        nlb.i(nlbVar, "TLS_ECDHE_RSA_WITH_NULL_SHA");
+        nlb.i(nlbVar, "TLS_ECDHE_RSA_WITH_RC4_128_SHA");
+        nlb.i(nlbVar, "TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA");
+        j = nlb.i(nlbVar, "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA");
+        k = nlb.i(nlbVar, "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA");
+        nlb.i(nlbVar, "TLS_ECDH_anon_WITH_NULL_SHA");
+        nlb.i(nlbVar, "TLS_ECDH_anon_WITH_RC4_128_SHA");
+        nlb.i(nlbVar, "TLS_ECDH_anon_WITH_3DES_EDE_CBC_SHA");
+        nlb.i(nlbVar, "TLS_ECDH_anon_WITH_AES_128_CBC_SHA");
+        nlb.i(nlbVar, "TLS_ECDH_anon_WITH_AES_256_CBC_SHA");
+        nlb.i(nlbVar, "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256");
+        nlb.i(nlbVar, "TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384");
+        nlb.i(nlbVar, "TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA256");
+        nlb.i(nlbVar, "TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA384");
+        nlb.i(nlbVar, "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256");
+        nlb.i(nlbVar, "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384");
+        nlb.i(nlbVar, "TLS_ECDH_RSA_WITH_AES_128_CBC_SHA256");
+        nlb.i(nlbVar, "TLS_ECDH_RSA_WITH_AES_256_CBC_SHA384");
+        l = nlb.i(nlbVar, "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256");
+        m = nlb.i(nlbVar, "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384");
+        nlb.i(nlbVar, "TLS_ECDH_ECDSA_WITH_AES_128_GCM_SHA256");
+        nlb.i(nlbVar, "TLS_ECDH_ECDSA_WITH_AES_256_GCM_SHA384");
+        n = nlb.i(nlbVar, "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256");
+        o = nlb.i(nlbVar, "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384");
+        nlb.i(nlbVar, "TLS_ECDH_RSA_WITH_AES_128_GCM_SHA256");
+        nlb.i(nlbVar, "TLS_ECDH_RSA_WITH_AES_256_GCM_SHA384");
+        nlb.i(nlbVar, "TLS_ECDHE_PSK_WITH_AES_128_CBC_SHA");
+        nlb.i(nlbVar, "TLS_ECDHE_PSK_WITH_AES_256_CBC_SHA");
+        p = nlb.i(nlbVar, "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256");
+        q = nlb.i(nlbVar, "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256");
+        nlb.i(nlbVar, "TLS_DHE_RSA_WITH_CHACHA20_POLY1305_SHA256");
+        nlb.i(nlbVar, "TLS_ECDHE_PSK_WITH_CHACHA20_POLY1305_SHA256");
+        r = nlb.i(nlbVar, "TLS_AES_128_GCM_SHA256");
+        s = nlb.i(nlbVar, "TLS_AES_256_GCM_SHA384");
+        t = nlb.i(nlbVar, "TLS_CHACHA20_POLY1305_SHA256");
+        nlb.i(nlbVar, "TLS_AES_128_CCM_SHA256");
+        nlb.i(nlbVar, "TLS_AES_128_CCM_8_SHA256");
+    }
+
+    public ok1(String str) {
+        this.a = str;
+    }
+
+    public final String toString() {
+        return this.a;
+    }
+}

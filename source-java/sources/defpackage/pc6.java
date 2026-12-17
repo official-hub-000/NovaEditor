@@ -1,0 +1,15 @@
+package defpackage;
+
+/* JADX INFO: compiled from: r8-map-id-8920aba5791226112c3351ab3d1db014cbe0a32bebf0279187577012d460d608 */
+/* JADX INFO: loaded from: classes2.dex */
+public final class pc6 {
+    public final String a;
+    public final kd6 b;
+    public final kd6 c;
+
+    public pc6(String str, kd6 kd6Var, kd6 kd6Var2) {
+        this.a = str;
+        this.b = kd6Var;
+        this.c = kd6Var2;
+    }
+}

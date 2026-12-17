@@ -1,0 +1,23 @@
+package com.fasterxml.jackson.databind.jsontype;
+
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import com.fasterxml.jackson.databind.DatabindContext;
+import com.fasterxml.jackson.databind.JavaType;
+
+/* JADX INFO: compiled from: r8-map-id-8920aba5791226112c3351ab3d1db014cbe0a32bebf0279187577012d460d608 */
+/* JADX INFO: loaded from: classes.dex */
+public interface TypeIdResolver {
+    String getDescForKnownTypeIds();
+
+    JsonTypeInfo.Id getMechanism();
+
+    String idFromBaseType();
+
+    String idFromValue(Object obj);
+
+    String idFromValueAndType(Object obj, Class<?> cls);
+
+    void init(JavaType javaType);
+
+    JavaType typeFromId(DatabindContext databindContext, String str);
+}

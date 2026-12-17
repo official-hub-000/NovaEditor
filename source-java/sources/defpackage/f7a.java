@@ -1,0 +1,79 @@
+package defpackage;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+/* JADX INFO: compiled from: r8-map-id-8920aba5791226112c3351ab3d1db014cbe0a32bebf0279187577012d460d608 */
+/* JADX INFO: loaded from: classes2.dex */
+public final /* synthetic */ class f7a implements ec5 {
+    public static final f7a a;
+    private static final hra descriptor;
+
+    static {
+        f7a f7aVar = new f7a();
+        a = f7aVar;
+        bc9 bc9Var = new bc9("com.novaeditor.ui.RespostaDoAcessoAntecipado", f7aVar, 2);
+        bc9Var.k("versao", true);
+        bc9Var.k("paraTodosEmMs", true);
+        descriptor = bc9Var;
+    }
+
+    @Override // defpackage.ec5
+    public final pe6[] childSerializers() {
+        return new pe6[]{l2b.a, y57.a};
+    }
+
+    @Override // defpackage.pe6
+    public final Object deserialize(ko2 ko2Var) {
+        hra hraVar = descriptor;
+        dy1 dy1VarC = ko2Var.c(hraVar);
+        long jD = 0;
+        boolean z = true;
+        int i = 0;
+        String strN = null;
+        while (z) {
+            int iJ = dy1VarC.j(hraVar);
+            if (iJ == -1) {
+                z = false;
+            } else if (iJ == 0) {
+                strN = dy1VarC.n(hraVar, 0);
+                i |= 1;
+            } else {
+                if (iJ != 1) {
+                    iu2.f(iJ);
+                    return null;
+                }
+                jD = dy1VarC.D(hraVar, 1);
+                i |= 2;
+            }
+        }
+        dy1VarC.a(hraVar);
+        return new g7a(jD, i, strN);
+    }
+
+    @Override // defpackage.pe6
+    public final hra getDescriptor() {
+        return descriptor;
+    }
+
+    @Override // defpackage.pe6
+    public final void serialize(b94 b94Var, Object obj) {
+        g7a g7aVar = (g7a) obj;
+        g7aVar.getClass();
+        long j = g7aVar.b;
+        String str = g7aVar.a;
+        hra hraVar = descriptor;
+        ey1 ey1VarC = b94Var.c(hraVar);
+        if (ey1VarC.f(hraVar) || !v36.o(str, JsonProperty.USE_DEFAULT_NAME)) {
+            ey1VarC.w(hraVar, 0, str);
+        }
+        if (ey1VarC.f(hraVar) || j != 0) {
+            ey1VarC.j(hraVar, 1, j);
+        }
+        ey1VarC.a(hraVar);
+    }
+
+    @Override // defpackage.ec5
+    public final /* bridge */ pe6[] typeParametersSerializers() {
+        return j0c.L;
+    }
+}

@@ -1,0 +1,59 @@
+package defpackage;
+
+import com.novaeditor.model.CaminhoVetorial;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/* JADX INFO: compiled from: r8-map-id-8920aba5791226112c3351ab3d1db014cbe0a32bebf0279187577012d460d608 */
+/* JADX INFO: loaded from: classes2.dex */
+public final class rja extends LinkedHashMap {
+    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final /* bridge */ boolean containsKey(Object obj) {
+        if (obj instanceof uq8) {
+            return super.containsKey((uq8) obj);
+        }
+        return false;
+    }
+
+    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final /* bridge */ boolean containsValue(Object obj) {
+        if (obj instanceof CaminhoVetorial) {
+            return super.containsValue((CaminhoVetorial) obj);
+        }
+        return false;
+    }
+
+    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final /* bridge */ Object get(Object obj) {
+        if (obj instanceof uq8) {
+            return (CaminhoVetorial) super.get((uq8) obj);
+        }
+        return null;
+    }
+
+    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.Map
+    public final /* bridge */ Object getOrDefault(Object obj, Object obj2) {
+        return !(obj instanceof uq8) ? obj2 : (CaminhoVetorial) super.getOrDefault((uq8) obj, (CaminhoVetorial) obj2);
+    }
+
+    @Override // java.util.HashMap, java.util.Map
+    public final /* bridge */ boolean remove(Object obj, Object obj2) {
+        if ((obj instanceof uq8) && (obj2 instanceof CaminhoVetorial)) {
+            return super.remove((uq8) obj, (CaminhoVetorial) obj2);
+        }
+        return false;
+    }
+
+    @Override // java.util.LinkedHashMap
+    public final boolean removeEldestEntry(Map.Entry entry) {
+        return super.size() > 24;
+    }
+
+    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final /* bridge */ Object remove(Object obj) {
+        if (obj instanceof uq8) {
+            return (CaminhoVetorial) super.remove((uq8) obj);
+        }
+        return null;
+    }
+}

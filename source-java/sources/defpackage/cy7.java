@@ -1,0 +1,10 @@
+package defpackage;
+
+import java.util.Map;
+
+/* JADX INFO: compiled from: r8-map-id-8920aba5791226112c3351ab3d1db014cbe0a32bebf0279187577012d460d608 */
+/* JADX INFO: loaded from: classes.dex */
+public abstract class cy7 {
+    public static final Map a = aa7.E0(new uq8("ADBE Gaussian Blur 2", "Gaussian Blur"), new uq8("VIDEOCOPILOT 3DArray", "Element"), new uq8("ADBE Brightness & Contrast 2", "Brightness & Contrast"), new uq8("ADBE Unsharp Mask2", "Unsharp Mask"), new uq8("BCC3Unsharp Mask", "BCC Unsharp Mask"), new uq8("ADBE Tile", "Motion Tile"), new uq8("ADBE Threshold2", "Threshold"), new uq8("VISINF Grain Implant", "Add Grain"), new uq8("ADBE Easy Levels2", "Levels"), new uq8("ADBE AudSpect", "Audio Spectrum"), new uq8("ADBE AudWave", "Audio Waveform"), new uq8("ADBE 4ColorGradient", "4-Color Gradient"), new uq8("ADBE HUE SATURATION", "Hue/Saturation"), new uq8("BCC3Directional Blur", "BCC Directional Blur"), new uq8("BCC Magic Sharp", "BCC Magic Sharp"), new uq8("BCC3Drop Shadow", "BCC Drop Shadow"), new uq8("BCC3Pyramid Blur", "BCC Pyramid Blur"), new uq8("BCC_LIGHTLEAKS", "BCC+Light Leaks"), new uq8("BCC6LensBlur", "BCC Lens Blur"), new uq8("ADBE Exposure2", "Exposure"), new uq8("ADBE Geometry2", "Transform"), new uq8("ADBE CurvesCustom", "Curves"), new uq8("PEDG", "Deep Glow"), new uq8("Videocopilot Twitch", "Twitch"), new uq8("KO_BandFillBasic", "KO BandFillBasic"), new uq8("VIDEOCOPILOT HeatDistortion", "Heat Distortion"), new uq8("PC_Aurora", "Aurora"), new uq8("YY_ShockRing/1/AndrewY_678FCDA", "YY_ShockRing"), new uq8("PEGR", "Crate's Godrays"), new uq8("PEDX", "Displacer Pro"), new uq8("Universe_Distort_Holomatrix", "Universe Holomatrix II"), new uq8("BCC33D Image Shatter", "BCC 3D Image Shatter"), new uq8("CSpice Glitchify", "Glitchify"), new uq8("BCC3Rain", "BCC Rain"), new uq8("PESS3", "Shadow Studio 3"), new uq8("Grape_VoxPattern", "Vox Pattern"), new uq8("9IBR ToneCraft", "ToneCraft"), new uq8("PSSVXSRT", "Voxel Sorter"), new uq8("Loophouse Cosmic", "Cosmic"), new uq8("ADBE Signal", "Signal"));
+    public static final x5b b = new x5b(new pj7(17));
+}

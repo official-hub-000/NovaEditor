@@ -1,0 +1,14 @@
+package defpackage;
+
+/* JADX INFO: compiled from: r8-map-id-8920aba5791226112c3351ab3d1db014cbe0a32bebf0279187577012d460d608 */
+/* JADX INFO: loaded from: classes2.dex */
+public final class xd9 extends b2a {
+    public static final xd9 i;
+    public static final xd9 j;
+
+    static {
+        int i2 = 3;
+        i = new xd9(i2);
+        j = new xd9(i2);
+    }
+}
