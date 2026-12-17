@@ -3,6 +3,12 @@ name: Build Nova Editor
 on:
   push:
   workflow_dispatch:
+    inputs:
+      publish_release:
+        description: Publish a public prerelease with the debug APK
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -67,3 +73,36 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 30
+
+  publish-debug:
+    name: Publish direct APK download
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_release
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download debug APK
+        uses: actions/download-artifact@v4
+        with:
+          name: nova-debug-apk
+          path: dist
+      - name: Publish APK release asset
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          APK_PATH="$(find dist -type f -name '*.apk' -print -quit)"
+          if [[ -z "$APK_PATH" ]]; then echo "Debug APK was not found in the build artifact" >&2; exit 1; fi
+          TAG="debug-${GITHUB_SHA:0:12}"
+          gh release create "$TAG" "$APK_PATH" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Nova Editor debug build $TAG" \
+            --notes "Automated debug APK for commit $GITHUB_SHA. This build is intended for testing." \
+            --prerelease
+          APK_NAME="$(basename "$APK_PATH")"
+          printf 'Direct APK download: https://github.com/%s/releases/download/%s/%s\n' "$GITHUB_REPOSITORY" "$TAG" "$APK_NAME" >> "$GITHUB_STEP_SUMMARY"
