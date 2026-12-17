@@ -10,7 +10,7 @@ import java.util.UUID
 /** Room-backed preset storage with deterministic JSON encoding for cross-version safety. */
 
 class PresetRepository(private val dao: EffectPresetDao) {
-    fun observeAll(): Flow<List<EffectPreset>> = dao.observeAll().map { it.map(EffectPresetEntity::toModel) }
+    fun observeAll(): Flow<List<EffectPreset>> = dao.observeAll().map { entities -> entities.map { it.toModel() } }
 
     suspend fun save(preset: EffectPreset) {
         val json = JSONObject()

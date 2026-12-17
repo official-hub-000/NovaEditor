@@ -88,7 +88,7 @@ class VideoExportService(private val application: NovaApp) {
                             val presentationTimeUs = frameIndex * 1_000_000L / options.frameRate
                             codec.queueInputBuffer(inputIndex, 0, yuv.size, presentationTimeUs, 0)
                             frameIndex++
-                            if (frameIndex == totalFrames || frameIndex % maxOf(1, options.frameRate / 2) == 0) {
+                            if (frameIndex == totalFrames || frameIndex % maxOf(1, options.frameRate / 2).toLong() == 0L) {
                                 onProgress((frameIndex.toDouble() / totalFrames).toFloat().coerceIn(0f, 0.97f))
                             }
                         } else {

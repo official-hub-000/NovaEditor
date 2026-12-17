@@ -30,7 +30,7 @@ class ExportWorker(context: Context, parameters: WorkerParameters) : CoroutineWo
         }.getOrElse { return Result.failure(errorData(it.message ?: "Export settings are invalid")) }
 
         return when (val output = VideoExportService(app).export(project, options) { progress ->
-            setProgress(Data.Builder().putInt(KEY_PROGRESS, (progress * 100).toInt()).build())
+            setProgressAsync(Data.Builder().putInt(KEY_PROGRESS, (progress * 100).toInt()).build())
         }) {
             is ExportResult.Success -> Result.success(
                 Data.Builder().putString(KEY_URI, output.uri.toString()).putString(KEY_NAME, output.displayName)

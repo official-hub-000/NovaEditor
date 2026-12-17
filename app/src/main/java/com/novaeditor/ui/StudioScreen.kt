@@ -41,6 +41,7 @@ import com.novaeditor.ui.aparencia.NovaPalette
 
 @Composable
 fun StudioScreen(state: NovaUiState, viewModel: MainViewModel) {
+    val selectedProject = state.selectedProject
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         NovaTopBar("AI Studio", "A thoughtful first pass, then it is yours")
         Column(Modifier.padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(15.dp)) {
@@ -56,7 +57,7 @@ fun StudioScreen(state: NovaUiState, viewModel: MainViewModel) {
                 Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(11.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text("YOUR CREATIVE BRIEF", Modifier.weight(1f), color = NovaPalette.textSecondary(), fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.1.sp)
-                        if (state.selectedProject != null) Text("${state.selectedProject.width} × ${state.selectedProject.height}", color = NovaPalette.Teal, fontSize = 10.sp)
+                        selectedProject?.let { Text("${it.width} × ${it.height}", color = NovaPalette.Teal, fontSize = 10.sp) }
                     }
                     OutlinedTextField(
                         value = state.aiPrompt,

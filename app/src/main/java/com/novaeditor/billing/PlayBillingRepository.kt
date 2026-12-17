@@ -59,8 +59,8 @@ class PlayBillingRepository(
             return
         }
         val params = QueryProductDetailsParams.newBuilder().setProductList(products).build()
-        client.queryProductDetailsAsync(params) { result, response ->
-            onResult(result, response.productDetailsList)
+        client.queryProductDetailsAsync(params) { result, productDetails ->
+            onResult(result, productDetails)
         }
     }
 
