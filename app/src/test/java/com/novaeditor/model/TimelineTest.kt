@@ -24,7 +24,9 @@ class TimelineTest {
             EditorLayer(name = "After", kind = MediaKind.IMAGE, startFrame = 30, durationFrames = 10)
         )
         val edited = Timeline.rippleDelete(layers, 10, 20)
-        assertEquals(2, edited.size)
+        assertEquals(3, edited.size)
+        assertEquals(10, edited.first { it.name == "Before" }.durationFrames)
+        assertEquals(5, edited.first { it.name == "Across" }.startFrame)
         assertEquals(10, edited.first { it.name == "Across" }.durationFrames)
         assertEquals(20, edited.first { it.name == "After" }.startFrame)
     }
