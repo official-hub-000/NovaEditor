@@ -48,6 +48,7 @@ class MainViewModel(private val app: NovaApp) : ViewModel() {
     private val aiAssistant = AiAssistant(app.cloudClient)
     private val exportService = VideoExportService(app)
     private val previewRenderer = EditorPreviewRenderer(app)
+    private val projectPreferences: android.content.SharedPreferences = app.getSharedPreferences("nova_projects", android.content.Context.MODE_PRIVATE)
     private val previewDispatcher = Dispatchers.IO.limitedParallelism(1)
     private var layersJob: Job? = null
     private var playbackJob: Job? = null
@@ -56,7 +57,7 @@ class MainViewModel(private val app: NovaApp) : ViewModel() {
     @Volatile private var previewRequestId = 0L
 
     init {
-        val favoriteIds = projectPreferences.getStringSet("favorite_ids", emptySet()).orEmpty().toSet()
+        val favoriteIds: Set<String> = projectPreferences.getStringSet("favorite_ids", emptySet<String>()).orEmpty().toSet()
         _state.update { it.copy(appearance = app.appearanceRepository.load(), cloudConfigured = app.cloudClient.isConfigured, favoriteProjectIds = favoriteIds) }
         viewModelScope.launch {
             app.projects.observeProjects().collectLatest { projects ->
