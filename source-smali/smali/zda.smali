@@ -2996,9 +2996,9 @@
 
 .method public p()Ld1b;
     .locals 4
-    const/4 v0, 0x0
+    sget-object v0, Lqoc;->B:Lyv5;
     return-object v0
-    .end method
+.end method
 
 .method public r(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;La82;)Ljava/lang/Object;
     .locals 4
