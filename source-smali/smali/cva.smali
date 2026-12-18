@@ -382,7 +382,7 @@
 
     .line 160
     .line 161
-    invoke-interface {v15, v0}, Lt95;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    nop
 
     .line 162
     .line 163

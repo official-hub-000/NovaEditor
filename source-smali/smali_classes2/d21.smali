@@ -112,7 +112,8 @@
     .line 43
     .line 44
     .line 45
-    filled-new-array {v0, v2, v3, v4}, [Ld21;
+    # AI tools + AI Lab sections removed from home (root)
+    filled-new-array {v0, v3}, [Ld21;
 
     .line 46
     .line 47

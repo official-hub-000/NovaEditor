@@ -2240,7 +2240,7 @@
     move-result-object v3
 
     .line 1139
-    const/16 v2, 0x14
+    const/16 v2, 0x13
 
     .line 1140
     .line 1141
@@ -2322,13 +2322,9 @@
     .line 1179
     aput-object v44, v2, v22
 
-    .line 1180
-    .line 1181
-    aput-object v4, v2, v23
-
     .line 1182
     .line 1183
-    const/16 v35, 0x11
+    const/16 v35, 0x10
 
     .line 1184
     .line 1185
@@ -2336,11 +2332,13 @@
 
     .line 1186
     .line 1187
+    const/16 v30, 0x11
+
     aput-object v45, v2, v30
 
     .line 1188
     .line 1189
-    const/16 v36, 0x13
+    const/16 v36, 0x12
 
     .line 1190
     .line 1191
@@ -3841,50 +3839,22 @@
     .line 1966
     .line 1967
     .line 1968
-    const/4 v15, 0x6
+    const/4 v15, 0x3
 
     .line 1969
     new-array v2, v15, [Lc56;
 
-    .line 1970
-    .line 1971
-    aput-object v9, v2, v16
+    const/4 v15, 0x0
 
-    .line 1972
-    .line 1973
-    const/16 v19, 0x1
+    aput-object v9, v2, v15
 
-    .line 1974
-    .line 1975
-    aput-object v11, v2, v19
+    const/4 v15, 0x1
 
-    .line 1976
-    .line 1977
-    const/16 v20, 0x2
+    aput-object v11, v2, v15
 
-    .line 1978
-    .line 1979
-    aput-object v12, v2, v20
+    const/4 v15, 0x2
 
-    .line 1980
-    .line 1981
-    const/16 v17, 0x3
-
-    .line 1982
-    .line 1983
-    aput-object v13, v2, v17
-
-    .line 1984
-    .line 1985
-    const/16 v21, 0x4
-
-    .line 1986
-    .line 1987
-    aput-object v14, v2, v21
-
-    .line 1988
-    .line 1989
-    aput-object v10, v2, v26
+    aput-object v14, v2, v15
 
     .line 1990
     .line 1991

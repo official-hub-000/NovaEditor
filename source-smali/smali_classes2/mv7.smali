@@ -15686,7 +15686,7 @@
 
     .line 527
     :cond_41
-    const-string v1, "Criar a sala \u00e9 do plano PRO. Quem voc\u00ea chamar entra de gra\u00e7a."
+    const-string v1, "Sala removida"
 
     invoke-static {v1}, Liec;->J(Ljava/lang/String;)Ljava/lang/String;
 

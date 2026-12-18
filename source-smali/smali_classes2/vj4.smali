@@ -13830,7 +13830,8 @@
     move-result-object v6
 
     .line 326
-    filled-new-array {v1, v6}, [Ljava/lang/String;
+    # AI Lab tab removed
+    filled-new-array {v1}, [Ljava/lang/String;
 
     .line 327
     .line 328

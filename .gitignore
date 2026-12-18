@@ -3,3 +3,9 @@ build/
 local.properties
 .idea/
 *.iml
+
+# Local APK outputs and signing credentials
+*.apk
+*.apk.idsig
+nova-editor.jks
+test_apk

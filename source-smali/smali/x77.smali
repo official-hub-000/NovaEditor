@@ -257,7 +257,8 @@
 
     .line 104
     :pswitch_b
-    sget-object p0, Lh2;->j:Lh2;
+    # app opens on the Projects tab
+    sget-object p0, Lh2;->k:Lh2;
 
     .line 105
     .line 106

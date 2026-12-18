@@ -5506,70 +5506,55 @@
     move-result-object v14
 
     move/from16 v0, v36
+    const/16 v0, 0xf
 
     new-array v15, v0, [Lc56;
 
-    aput-object v4, v15, v16
+    const/16 v0, 0
+    aput-object v4, v15, v0
 
-    const/16 v18, 0x1
+    const/16 v0, 1
+    aput-object v8, v15, v0
 
-    aput-object v8, v15, v18
+    const/16 v0, 2
+    aput-object v9, v15, v0
 
-    const/16 v17, 0x2
+    const/16 v0, 3
+    aput-object v46, v15, v0
 
-    aput-object v9, v15, v17
+    const/16 v0, 4
+    aput-object v39, v15, v0
 
-    const/16 v22, 0x3
+    const/16 v0, 5
+    aput-object v50, v15, v0
 
-    aput-object v46, v15, v22
+    const/16 v0, 6
+    aput-object v52, v15, v0
 
-    const/16 v19, 0x4
+    const/16 v0, 7
+    aput-object v53, v15, v0
 
-    aput-object v39, v15, v19
+    const/16 v0, 8
+    aput-object v55, v15, v0
 
-    const/16 v26, 0x5
+    const/16 v0, 9
+    aput-object v57, v15, v0
 
-    aput-object v47, v15, v26
+    const/16 v0, 10
+    aput-object v58, v15, v0
 
-    const/16 v20, 0x6
+    const/16 v0, 11
+    aput-object v59, v15, v0
 
-    aput-object v48, v15, v20
+    const/16 v0, 12
+    aput-object v60, v15, v0
 
-    aput-object v49, v15, v35
+    const/16 v0, 13
+    aput-object v61, v15, v0
 
-    const/16 v23, 0x8
+    const/16 v0, 14
+    aput-object v14, v15, v0
 
-    aput-object v50, v15, v23
-
-    const/16 v24, 0x9
-
-    aput-object v52, v15, v24
-
-    const/16 v38, 0xa
-
-    aput-object v53, v15, v38
-
-    const/16 v28, 0xb
-
-    aput-object v54, v15, v28
-
-    aput-object v55, v15, v25
-
-    const/16 v29, 0xd
-
-    aput-object v57, v15, v29
-
-    aput-object v58, v15, v27
-
-    aput-object v59, v15, v30
-
-    const/16 v33, 0x10
-
-    aput-object v60, v15, v33
-
-    aput-object v61, v15, v31
-
-    aput-object v14, v15, v32
 
     .line 406
     const-string v0, "Extens\u00f5es"

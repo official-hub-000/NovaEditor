@@ -37338,7 +37338,8 @@
     .line 198
     .line 199
     .line 200
-    filled-new-array {v12, v11}, [Luq8;
+    # Rooms tab removed
+    filled-new-array {v12}, [Luq8;
 
     .line 201
     .line 202

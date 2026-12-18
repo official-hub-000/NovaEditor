@@ -3220,7 +3220,8 @@
 
     .line 429
     .line 430
-    invoke-static/range {v5 .. v12}, Lqt5;->a(Liv5;Ljava/lang/String;Llk7;JLxx1;II)V
+    # AI toolbar button removed
+    nop
 
     .line 431
     .line 432
@@ -12732,28 +12733,24 @@
     invoke-direct {v15, v7, v2, v0, v1}, Ltr4;-><init>(ILi95;Liv5;Ljava/lang/String;)V
 
     .line 296
-    .line 297
-    .line 298
-    move-object v7, v12
-
-    .line 299
-    move-object v12, v3
-
-    .line 300
+    # Captions / AI media / Library layer entries removed
     move-object v3, v10
 
-    .line 301
-    move-object v10, v7
-
-    .line 302
     move-object v7, v11
 
-    .line 303
-    move-object/from16 v11, p0
+    move-object v8, v9
 
-    .line 304
-    .line 305
-    filled-new-array/range {v3 .. v16}, [Ltr4;
+    move-object v9, v12
+
+    move-object/from16 v10, p0
+
+    move-object v11, v13
+
+    move-object v12, v14
+
+    move-object/from16 v13, v16
+
+    filled-new-array/range {v3 .. v13}, [Ltr4;
 
     .line 306
     .line 307

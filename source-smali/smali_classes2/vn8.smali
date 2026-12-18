@@ -168,7 +168,7 @@
 
     .line 62
     .line 63
-    invoke-interface {p0, v0}, Lt95;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    nop
 
     .line 64
     .line 65
@@ -194,7 +194,7 @@
 
     .line 74
     .line 75
-    invoke-interface {p0, v0}, Lt95;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    nop
 
     .line 76
     .line 77
@@ -207,7 +207,7 @@
 
     .line 80
     .line 81
-    invoke-interface {p0, v0}, Lt95;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    nop
 
     .line 82
     .line 83
@@ -220,7 +220,7 @@
 
     .line 86
     .line 87
-    invoke-interface {p0, v0}, Lt95;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    nop
 
     .line 88
     .line 89
@@ -246,7 +246,7 @@
 
     .line 98
     .line 99
-    invoke-interface {p0, v0}, Lt95;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    nop
 
     .line 100
     .line 101

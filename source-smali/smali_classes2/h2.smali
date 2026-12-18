@@ -154,7 +154,8 @@
 
     .line 64
     .line 65
-    filled-new-array {v0, v1, v2, v3}, [Lh2;
+    # Presets tab removed from root
+    filled-new-array {v0, v1, v3}, [Lh2;
 
     .line 66
     .line 67

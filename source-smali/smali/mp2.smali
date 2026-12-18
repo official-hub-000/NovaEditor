@@ -2208,7 +2208,7 @@
 
     .line 1020
     .line 1021
-    invoke-virtual {v1}, Ljz3;->Xe()V
+    nop
 
     .line 1022
     .line 1023
@@ -2226,7 +2226,7 @@
 
     .line 1029
     .line 1030
-    invoke-virtual {v1}, Ljz3;->Ze()V
+    nop
 
     .line 1031
     .line 1032

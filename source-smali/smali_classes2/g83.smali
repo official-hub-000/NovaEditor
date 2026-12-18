@@ -2335,6 +2335,8 @@
 
     .line 1181
     .line 1182
+    const/16 v52, 0x0
+
     invoke-direct/range {v46 .. v52}, Lg83;-><init>(Ljava/lang/String;ILjava/lang/String;Liv5;ZZ)V
 
     .line 1183
@@ -2857,6 +2859,8 @@
 
     .line 1460
     .line 1461
+    const/16 v54, 0x0
+
     invoke-direct/range {v48 .. v54}, Lg83;-><init>(Ljava/lang/String;ILjava/lang/String;Liv5;ZZ)V
 
     .line 1462
@@ -2898,6 +2902,8 @@
 
     .line 1481
     .line 1482
+    const/16 v55, 0x0
+
     invoke-direct/range {v49 .. v55}, Lg83;-><init>(Ljava/lang/String;ILjava/lang/String;Liv5;ZZ)V
 
     .line 1483
@@ -2939,6 +2945,8 @@
 
     .line 1502
     .line 1503
+    const/16 v56, 0x0
+
     invoke-direct/range {v50 .. v56}, Lg83;-><init>(Ljava/lang/String;ILjava/lang/String;Liv5;ZZ)V
 
     .line 1504
@@ -2964,7 +2972,8 @@
 
     .line 1515
     .line 1516
-    const/16 v57, 0x1
+    # AI/import tool hidden (only AE scripts kept)
+    const/16 v57, 0x0
 
     .line 1517
     .line 1518
@@ -3005,7 +3014,8 @@
 
     .line 1536
     .line 1537
-    const/16 v58, 0x1
+    # AI/import tool hidden (only AE scripts kept)
+    const/16 v58, 0x0
 
     .line 1538
     .line 1539
@@ -3128,7 +3138,8 @@
     move-result-object v58
 
     .line 1600
-    const/16 v60, 0x1
+    # AI/import tool hidden (only AE scripts kept)
+    const/16 v60, 0x0
 
     .line 1601
     .line 1602
@@ -3552,7 +3563,8 @@
 
     .line 1824
     .line 1825
-    const/16 v60, 0x1
+    # AI/import tool hidden (only AE scripts kept)
+    const/16 v60, 0x0
 
     .line 1826
     .line 1827
@@ -3630,7 +3642,8 @@
 
     .line 1864
     .line 1865
-    const/16 v61, 0x1
+    # AI/import tool hidden (only AE scripts kept)
+    const/16 v61, 0x0
 
     .line 1866
     .line 1867
