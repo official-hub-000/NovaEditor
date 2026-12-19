@@ -63,18 +63,19 @@ jobs:
         run: |
           $ANDROID_AAPT2 zipalign -p 4 Nova-debug.apk Nova-debug-aligned.apk
 
-      - name: Create/Update Release
+      - name: Create Release
+        uses: actions/create-release
         id: create_release
-        uses: softprops/action-release@v1
         with:
           tag_name: debug-apk
-          name: Debug APK (auto‑built)
+          release_name: Debug APK (auto‑built)
+          body: |
+            Debug APK built by GitHub Actions
           draft: false
           prerelease: false
-          token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Upload APK
-        uses: actions/upload-release-asset@v1
+      - name: Upload Release Asset
+        uses: actions/upload-release-asset
         with:
           upload_url: ${{ steps.create_release.outputs.upload_url }}
           file_name: Nova-debug-aligned.apk
