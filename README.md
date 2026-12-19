@@ -23,7 +23,12 @@ Package: com.novaeditor · Kotlin + Jetpack Compose · source recovered from APK
   WebRTC, Jackson, ONNX Runtime, FCM
 
 ## Rebuild
-apktool b source-smali -o Nova.apk
+Run `scripts/build-apk.sh` (needs Java 17+ and npm). It writes a signed
+`build/NovaEditor.apk`. The script explains its workarounds: the manifest's
+three newer attributes are stripped only for linking, and the signing key is
+generated locally because the original key is not in the repo.
+
+Manual: `apktool b source-smali -o Nova.apk`
 
 ## Target stack for a fresh build
 Kotlin · Jetpack Compose · MVVM · Room · min SDK 24
