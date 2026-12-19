@@ -10,8 +10,8 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      ANDROID_ROOT: ${{ runner.temp }}/android-sdk
-      ANDROID_AAPT2: $ANDROID_ROOT/build-tools/33.0.2/aapt2
+      ANDROID_ROOT: /tmp/android-sdk
+      ANDROID_AAPT2: /tmp/android-sdk/build-tools/33.0.2/aapt2
 
     steps:
       - name: Checkout repository
