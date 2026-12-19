@@ -70,9 +70,22 @@ echo "[3/6] Building with apktool (this takes a minute or two)..."
 # 4. Restore original manifest, drop old signature files ---------------------
 echo "[4/6] Restoring original compiled manifest..."
 python3 - "$BUILD/stage.apk" "$SRC/original/AndroidManifest.xml" "$BUILD/NovaEditor-unsigned.apk" <<'EOF'
-import sys, zipfile
+import struct, sys, zipfile
+ALIGN = 4  # Android 11+ (R) requires stored resources.arsc to be 4-byte aligned
 src, manifest_path, dst = sys.argv[1:4]
 manifest = open(manifest_path, 'rb').read()
+
+def aligned_extra(header_start, name, want_align):
+    # Local header is 30 bytes + name + extra; stored data must start on a boundary.
+    data_start = header_start + 30 + len(name)
+    pad = (-data_start) % want_align
+    if pad == 0:
+        return b''
+    if pad < 4:          # a zip extra field needs at least a 4-byte header
+        pad += want_align
+    # Extra-field ID 0xD935 is the one zipalign uses for padding.
+    return struct.pack('<HH', 0xD935, pad - 4) + b'\0' * (pad - 4)
+
 with zipfile.ZipFile(src) as zin, zipfile.ZipFile(dst, 'w') as zout:
     for info in zin.infolist():
         if info.filename.startswith('META-INF/'):
@@ -81,7 +94,23 @@ with zipfile.ZipFile(src) as zin, zipfile.ZipFile(dst, 'w') as zout:
         zi = zipfile.ZipInfo(info.filename, date_time=info.date_time)
         zi.compress_type = info.compress_type
         zi.external_attr = info.external_attr
+        if zi.compress_type == zipfile.ZIP_STORED:
+            zi.extra = aligned_extra(zout.fp.tell(), info.filename.encode('utf-8'), ALIGN)
         zout.writestr(zi, data)
+
+# Verify: every stored entry's data starts on a 4-byte boundary.
+with zipfile.ZipFile(dst) as z, open(dst, 'rb') as raw:
+    bad = []
+    for i in z.infolist():
+        if i.compress_type != zipfile.ZIP_STORED:
+            continue
+        raw.seek(i.header_offset + 26)
+        name_len, extra_len = struct.unpack('<HH', raw.read(4))
+        if (i.header_offset + 30 + name_len + extra_len) % ALIGN:
+            bad.append(i.filename)
+    if bad:
+        sys.exit('misaligned stored entries: %s' % bad[:5])
+    print('alignment ok for stored entries')
 EOF
 
 # 5. Signing key (generated once, kept outside the repo) ---------------------
