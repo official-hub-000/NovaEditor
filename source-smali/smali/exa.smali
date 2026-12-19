@@ -1354,7 +1354,7 @@
 
     .line 9
     :goto_0
-    if-nez v0, :cond_1
+    goto :cond_1
 
     .line 10
     .line 11

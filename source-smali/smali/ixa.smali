@@ -72,6 +72,15 @@
     .line 7
     .line 8
     iput-object v0, p0, Lixa;->b:[I
+    if-eqz v0, :LIXA_NEW_B
+    array-length v0, v0
+    if-gtz v0, :LIXA_KEEP_B
+    :LIXA_NEW_B
+    const/16 v0, 0x40
+    new-array v0, v0, [I
+    iput-object v0, p0, Lixa;->b:[I
+    iput-object v0, p1, Lfxa;->f:[I
+    :LIXA_KEEP_B
 
     .line 9
     .line 10
@@ -7490,4 +7499,28 @@
 
     .line 20
     return p0
+.end method
+
+.method public static a([II)I
+    .registers 3
+    array-length v2, p0
+    if-ltz p1, :LIXA_BAD_I
+    if-ge p1, v2, :LIXA_BAD_I
+    aget v2, p0, p1
+    return v2
+    :LIXA_BAD_I
+    const/4 v2, 0x0
+    return v2
+.end method
+
+.method public static a([Ljava/lang/Object;I)Ljava/lang/Object;
+    .registers 3
+    array-length v2, p0
+    if-ltz p1, :LIXA_BAD_O
+    if-ge p1, v2, :LIXA_BAD_O
+    aget-object v2, p0, p1
+    return-object v2
+    :LIXA_BAD_O
+    const/4 v2, 0x0
+    return-object v2
 .end method

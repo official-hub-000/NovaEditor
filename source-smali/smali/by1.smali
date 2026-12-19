@@ -133,7 +133,7 @@
     .line 12
     .line 13
     .line 14
-    throw v0
+    return-void
 .end method
 
 .method public static final b(Ljava/lang/String;)Ljava/lang/Void;

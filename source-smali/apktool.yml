@@ -1,5 +1,5 @@
 version: 3.0.3-dirty
-apkFileName: NovaEditor-0.1128.0.apk
+apkFileName: NovaEditor.apk
 usesFramework:
   ids:
   - 1

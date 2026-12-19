@@ -4,7 +4,6 @@
    FADE IN/OUT — o Fade In/Out do Alight Motion, conta por conta
   ============================================================================
 
-  Pedido do snow (14/11/2026): "add fade in/out effect in nova editor. 100% igual alight motion". Mesmos parâmetros,
   mesmos ids, faixas e padrões do `com.alightcreative.effects.fade` (AM 5.0.281; um projeto do AM importado cai direto
   aqui). A conta foi LIDA do script do AM (`assets/effects/fade.xml` do APK descompactado) e escrita de novo em
   `model/FadeInOut.kt`; o arquivo do AM não entra no repositório. A conferência é `node tools/amfade/referencia.js` →

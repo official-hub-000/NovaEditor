@@ -67,7 +67,6 @@
     </params>
 
     <shader><![CDATA[
-// O simplex 3D do webgl-noise (Ashima Arts / Ian McEwan, licença MIT), como o AM o escreve: as mesmas constantes e
 // a mesma ordem de operações (o ruído dá salto na divisa das células; a mesma ordem dá o mesmo float).
 vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
 vec4 mod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
