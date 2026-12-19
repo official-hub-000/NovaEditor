@@ -17244,23 +17244,7 @@
     move-result-object v34
 
     .line 2116
-    invoke-static {}, Lzh2;->P()Lz35;
-
-    .line 2117
-    .line 2118
-    .line 2119
-    move-result-object v4
-
-    .line 2120
-    invoke-static {}, Lbm1;->k()J
-
-    .line 2121
-    .line 2122
-    .line 2123
-    move-result-wide v22
-
-    .line 2124
-    const/16 v20, 0x0
+    return-void
 
     .line 2125
     .line 2126
