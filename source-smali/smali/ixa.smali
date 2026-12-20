@@ -124,6 +124,8 @@
 
     .line 29
     .line 30
+    # Reload the backing int array: v0 was overwritten with its length above.
+    iget-object v0, p1, Lfxa;->f:[I
     array-length v0, v0
 
     .line 31
