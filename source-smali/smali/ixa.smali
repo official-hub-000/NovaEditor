@@ -1806,10 +1806,17 @@
     const/4 v1, 0x1
 
     .line 4
-    if-lez v0, :LIXA_H_CHECK_CAPACITY
+    if-lez v0, :LIXA_H_CHECK_INDEX
+    goto :LIXA_H_GROW
 
-    .line 5
-    .line 6
+    :LIXA_H_CHECK_INDEX
+    iget v0, p0, Lixa;->i:I
+    invoke-virtual {p0, v0}, Lixa;->h(I)I
+    move-result v0
+    iget-object v2, p0, Lixa;->c:[Ljava/lang/Object;
+    array-length v2, v2
+    if-lt v0, v2, :LIXA_H_AFTER_GROW
+
     :LIXA_H_GROW
     iget v0, p0, Lixa;->v:I
 
@@ -1820,11 +1827,6 @@
     .line 9
     .line 10
     .line 11
-    goto :LIXA_H_AFTER_GROW
-
-    :LIXA_H_CHECK_CAPACITY
-    iget v0, p0, Lixa;->l:I
-    if-lez v0, :LIXA_H_GROW
 
     :LIXA_H_AFTER_GROW
     iget-object v0, p0, Lixa;->c:[Ljava/lang/Object;
