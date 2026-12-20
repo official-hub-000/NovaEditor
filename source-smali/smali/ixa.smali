@@ -89,6 +89,15 @@
     .line 11
     .line 12
     iput-object v1, p0, Lixa;->c:[Ljava/lang/Object;
+    if-eqz v1, :LIXA_NEW_C
+    array-length v2, v1
+    if-gtz v2, :LIXA_KEEP_C
+    :LIXA_NEW_C
+    const/16 v2, 0x20
+    new-array v1, v2, [Ljava/lang/Object;
+    iput-object v1, p0, Lixa;->c:[Ljava/lang/Object;
+    iput-object v1, p1, Lfxa;->j:[Ljava/lang/Object;
+    :LIXA_KEEP_C
 
     .line 13
     .line 14
