@@ -48,9 +48,14 @@ jobs:
           test -n "$URL" && test "$URL" != "null"
           mkdir -p "$HOME/.local/bin"
           curl -fL "$URL" -o "$HOME/.local/bin/apktool.jar"
-          printf '#!/usr/bin/env bash\\nexec java -jar "$HOME/.local/bin/apktool.jar" "$@"\\n' > "$HOME/.local/bin/apktool"
+          cat > "$HOME/.local/bin/apktool" <<'APKTOOL_WRAPPER'
+          #!/usr/bin/env bash
+          exec java -jar "$HOME/.local/bin/apktool.jar" "$@"
+          APKTOOL_WRAPPER
           chmod +x "$HOME/.local/bin/apktool"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
           "$HOME/.local/bin/apktool" --version
 
       - name: Build unsigned APK
@@ -62,8 +67,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
+          BUILD_TOOLS="$ANDROID_HOME/build-tools/35.0.0"
           test -x "$BUILD_TOOLS/apksigner"
+          test -x "$BUILD_TOOLS/zipalign"
+          "$BUILD_TOOLS/zipalign" -p -f 4 dist/NovaEditor-unsigned.apk dist/NovaEditor-aligned.apk
+          "$BUILD_TOOLS/zipalign" -c -v 4 dist/NovaEditor-aligned.apk
           STOREPASS="$(openssl rand -hex 24)"
           keytool -genkeypair -noprompt \
             -keystore "$RUNNER_TEMP/novaeditor-test-signing.jks" \
@@ -74,7 +82,10 @@ jobs:
             --ks "$RUNNER_TEMP/novaeditor-test-signing.jks" \
             --ks-key-alias novaeditor-test \
             --ks-pass "pass:$STOREPASS" --key-pass "pass:$STOREPASS" \
-            --out dist/NovaEditor-signed.apk dist/NovaEditor-unsigned.apk
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            --out dist/NovaEditor-signed.apk dist/NovaEditor-aligned.apk
           "$BUILD_TOOLS/apksigner" verify --verbose --print-certs dist/NovaEditor-signed.apk
           rm -f "$RUNNER_TEMP/novaeditor-test-signing.jks"
           sha256sum dist/NovaEditor-signed.apk | tee dist/SHA256SUMS.txt
