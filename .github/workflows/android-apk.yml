@@ -31,10 +31,14 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Install build utilities
+      - name: Confirm runner utilities
         run: |
-          sudo apt-get update
-          sudo apt-get install -y curl jq python3 zip unzip file
+          command -v curl
+          command -v jq
+          command -v python3
+          command -v zip
+          command -v unzip
+          command -v file
 
       - name: Install latest Apktool 3.x
         shell: bash
