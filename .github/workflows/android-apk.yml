@@ -9,10 +9,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: novaeditor-apk-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
   build:
     name: Decode tree to unsigned APK
