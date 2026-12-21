@@ -72,6 +72,15 @@
     .line 7
     .line 8
     iput-object v0, p0, Lixa;->b:[I
+    if-eqz v0, :LIXA_NEW_B
+    array-length v0, v0
+    if-gtz v0, :LIXA_KEEP_B
+    :LIXA_NEW_B
+    const/16 v0, 0x40
+    new-array v0, v0, [I
+    iput-object v0, p0, Lixa;->b:[I
+    iput-object v0, p1, Lfxa;->f:[I
+    :LIXA_KEEP_B
 
     .line 9
     .line 10
@@ -115,6 +124,7 @@
 
     .line 29
     .line 30
+    iget-object v0, p1, Lfxa;->f:[I
     array-length v0, v0
 
     .line 31
@@ -1795,20 +1805,25 @@
     const/4 v1, 0x1
 
     .line 4
-    if-lez v0, :cond_0
+    if-lez v0, :LIXA_H_CHECK_INDEX
+    goto :LIXA_H_GROW
 
-    .line 5
-    .line 6
+    :LIXA_H_CHECK_INDEX
+    iget v0, p0, Lixa;->i:I
+    invoke-virtual {p0, v0}, Lixa;->h(I)I
+    move-result v0
+    iget-object v2, p0, Lixa;->c:[Ljava/lang/Object;
+    array-length v2, v2
+    if-lt v0, v2, :LIXA_H_AFTER_GROW
+
+    :LIXA_H_GROW
     iget v0, p0, Lixa;->v:I
 
     .line 7
     .line 8
     invoke-virtual {p0, v1, v0}, Lixa;->x(II)V
 
-    .line 9
-    .line 10
-    .line 11
-    :cond_0
+    :LIXA_H_AFTER_GROW
     iget-object v0, p0, Lixa;->c:[Ljava/lang/Object;
 
     .line 12
