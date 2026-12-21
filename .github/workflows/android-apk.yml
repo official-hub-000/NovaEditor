@@ -1,4 +1,4 @@
-name: NovaEditor APK build
+name: NovaEditor signed APK build
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   build:
-    name: Decode tree to unsigned APK
+    name: Build and sign NovaEditor APK
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -26,6 +26,9 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
+
+      - name: Set up Android build tools
+        uses: android-actions/setup-android@v3
 
       - name: Confirm runner utilities
         run: |
@@ -45,7 +48,7 @@ jobs:
           test -n "$URL" && test "$URL" != "null"
           mkdir -p "$HOME/.local/bin"
           curl -fL "$URL" -o "$HOME/.local/bin/apktool.jar"
-          printf '#!/usr/bin/env bash\nexec java -jar "$HOME/.local/bin/apktool.jar" "$@"\n' > "$HOME/.local/bin/apktool"
+          printf '#!/usr/bin/env bash\\nexec java -jar "$HOME/.local/bin/apktool.jar" "$@"\\n' > "$HOME/.local/bin/apktool"
           chmod +x "$HOME/.local/bin/apktool"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           "$HOME/.local/bin/apktool" --version
@@ -55,22 +58,38 @@ jobs:
           chmod +x tools/build-apk.sh
           ./tools/build-apk.sh dist/NovaEditor-unsigned.apk
 
-      - name: Verify APK archive and metadata
+      - name: Create temporary test signing key and sign APK
         shell: bash
         run: |
           set -euo pipefail
-          test -s dist/NovaEditor-unsigned.apk
-          unzip -t dist/NovaEditor-unsigned.apk
-          file dist/NovaEditor-unsigned.apk
-          sha256sum dist/NovaEditor-unsigned.apk | tee dist/SHA256SUMS.txt
-          du -h dist/NovaEditor-unsigned.apk
+          BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
+          test -x "$BUILD_TOOLS/apksigner"
+          STOREPASS="$(openssl rand -hex 24)"
+          keytool -genkeypair -noprompt \
+            -keystore "$RUNNER_TEMP/novaeditor-test-signing.jks" \
+            -storetype JKS -storepass "$STOREPASS" -keypass "$STOREPASS" \
+            -alias novaeditor-test -keyalg RSA -keysize 3072 -validity 10000 \
+            -dname "CN=NovaEditor Test Build, OU=Android, O=NovaEditor, C=BD"
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks "$RUNNER_TEMP/novaeditor-test-signing.jks" \
+            --ks-key-alias novaeditor-test \
+            --ks-pass "pass:$STOREPASS" --key-pass "pass:$STOREPASS" \
+            --out dist/NovaEditor-signed.apk dist/NovaEditor-unsigned.apk
+          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs dist/NovaEditor-signed.apk
+          rm -f "$RUNNER_TEMP/novaeditor-test-signing.jks"
+          sha256sum dist/NovaEditor-signed.apk | tee dist/SHA256SUMS.txt
+          file dist/NovaEditor-signed.apk
+          du -h dist/NovaEditor-signed.apk
 
-      - name: Upload unsigned APK
+      - name: Verify signed APK archive
+        run: unzip -t dist/NovaEditor-signed.apk
+
+      - name: Upload signed APK
         uses: actions/upload-artifact@v4
         with:
-          name: NovaEditor-unsigned-apk
+          name: NovaEditor-signed-apk
           path: |
-            dist/NovaEditor-unsigned.apk
+            dist/NovaEditor-signed.apk
             dist/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 14
