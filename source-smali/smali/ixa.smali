@@ -3309,6 +3309,23 @@
     .line 88
     mul-int/lit8 v6, v6, 0x5
 
+    # Ensure the five-int slot record fits before writing it.
+    array-length v0, v3
+    add-int/lit8 v1, v6, 0x5
+    if-le v1, v0, :LIXA_S_INT_CAPACITY_OK
+    mul-int/lit8 v0, v0, 0x2
+    invoke-static {v0, v1}, Ljava/lang/Math;->max(II)I
+    move-result v0
+    new-array v0, v0, [I
+    const/4 v1, 0x0
+    array-length v9, v3
+    invoke-static {v3, v1, v0, v1, v9}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+    move-object v3, v0
+    iput-object v3, p0, Lixa;->b:[I
+    iget-object v1, p0, Lixa;->a:Lfxa;
+    iput-object v3, v1, Lfxa;->f:[I
+    :LIXA_S_INT_CAPACITY_OK
+
     .line 89
     .line 90
     aput p4, v3, v6
