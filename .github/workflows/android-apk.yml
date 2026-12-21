@@ -57,7 +57,6 @@ jobs:
           APKTOOL_WRAPPER
           chmod +x "$HOME/.local/bin/apktool"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-          yes | sdkmanager --licenses >/dev/null
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
           "$HOME/.local/bin/apktool" --version
 
