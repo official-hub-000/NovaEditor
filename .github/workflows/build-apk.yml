@@ -1,0 +1,70 @@
+name: Build NovaEditor Debug APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    env:
+      ANDROID_ROOT: /tmp/android-sdk
+      ANDROID_AAPT2: /tmp/android-sdk/build-tools/33.0.2/aapt2
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install required packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y openjdk-19 python3 apktool wget zipalign
+
+      - name: Setup Android SDK
+        run: |
+          mkdir -p $ANDROID_ROOT
+          SDK_ROOT=$ANDROID_ROOT/cmdline-tools
+          mkdir -p $SDK_ROOT
+          wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O cmdline-tools.zip
+          unzip -q cmdline-tools.zip -d $SDK_ROOT
+          rm cmdline-tools.zip
+          yes | $SDK_ROOT/bin/sdkmanager --licenses
+          $SDK_ROOT/bin/sdkmanager "platforms;android-33" "platform-tools"
+
+      - name: Clone NovaEditor
+        run: |
+          mkdir -p NovaEditor
+          git clone https://github.com/official-hub-000/NovaEditor.git NovaEditor
+
+      - name: Run remove_popups helper
+        working-directory: NovaEditor
+        run: python3 remove_popups.py
+
+      - name: Build APK with apktool
+        working-directory: NovaEditor
+        run: apktool b source-smali -o Nova-debug.apk
+
+      - name: Generate debug keystore
+        run: |
+          keytool -genkey \
+            -keystore debug.keystore \
+            -alias debug \
+            -keyalg RSA -keysize 2048 -validity 9125 \
+            -storepass debug -keypass debug \
+            -dname "cn=debug, o=android"
+
+      - name: Sign the APK
+        working-directory: NovaEditor
+        run: apktool sign Nova-debug.apk -k debug.keystore -a debug -c debug
+
+      - name: Align APK with zipalign
+        run: |
+          $ANDROID_AAPT2 zipalign -p 4 Nova-debug.apk Nova-debug-aligned.apk
+
+      - name: Upload APK as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nova-debug-aligned
+          path: NovaEditor/Nova-debug-aligned.apk
